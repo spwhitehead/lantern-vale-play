@@ -17,7 +17,10 @@ Elder Maro
 Tamsin
 Oswin the miller
 Pell the trader
+Hollin the smith
+Wenna of Reedmere
 The Gloam Warden
+The Kiln Sentinel
 
 # Game design, levels and code
 The Lantern Vale makers
@@ -27,6 +30,8 @@ The Lantern Vale makers
 "Emberwick", the village
 "The Gloam Cistern", the deep
 "The Warden", the fight
+"Still Water", the marsh
+"The Old Kiln", the forge
 Composed and synthesised for Lantern Vale
 
 # Sound
@@ -38,6 +43,7 @@ Wren and the villagers: Mini Characters 2.0 by Kenney (CC0)
 Trees, rocks and flowers: Nature Kit 2.1 by Kenney (CC0)
 Stalls, fences and banners: Fantasy Town Kit 2.0 by Kenney (CC0)
 The Cistern, the Warden, the houses and shaders: original
+Reedmere, the Old Kiln and the Sentinel: original
 
 # Made with
 Godot Engine (MIT)
@@ -69,6 +75,12 @@ The beacon burns again.
 
 | W6 OVERWORLD: trees, rocks, flowers, grass, crops, logs, stumps, mushrooms, moss, pots and the plank bridge's boards in the Vale | `art/kenney/nature/*.glb` | Kenney **Nature Kit** 2.1, https://kenney.nl/assets/nature-kit (downloaded 2026-12-06; `art/kenney/nature/License.txt`: "License: (Creative Commons Zero, CC0)") | CC0 1.0 |
 | W6 OVERWORLD: Pell's market stall, fences, hedges, banners, the cart, lanterns, the windmill and stone pillars in Emberwick | `art/kenney/town/*.glb` | Kenney **Fantasy Town Kit** 2.0, https://kenney.nl/assets/fantasy-town-kit (downloaded 2026-12-06; `art/kenney/town/License.txt`: "License: (Creative Commons Zero, CC0)") | CC0 1.0 |
+
+<!-- --- X2 REEDMERE --- -->
+| X2 REEDMERE (17.x): Wenna the hermit, recoloured and renamed from "character-female-d" in Kenney's **Mini Characters 2.0** (model, rig, animations), with her own palette texture (silver hair, moss shawl, linen, slate skirt) | `art/characters/villagers/wenna.glb`, `wenna_palette.png`, built by `tools/make_wenna.py` (with `tools/make_villager.py`) | https://kenney.nl/assets/mini-characters-1 (the same download as Wren; CC0 per its `License.txt`) | CC0 1.0 |
+| X2 REEDMERE: pines, broadleaf trees, rocks, lilies, stumps, logs and grass round the marsh, and the boulders at the tunnel mouths and the Kiln | `art/kenney/nature/*.glb` (already in the project) | Kenney **Nature Kit** 2.1, as above | CC0 1.0 |
+| X2 REEDMERE: Reedmere's terrain, water, mist, reeds and thorn-reeds, boardwalks, stilt hut, watchtower, ferry piers, Kiln facade and tunnel mouths | `world/overworld/reedmere/*.gd`, `*.gdshader` | Procedural: built in code from primitives and original shaders | Original to this project |
+<!-- --- end X2 REEDMERE --- -->
 
 Shaders (`art/shaders/`), materials, level geometry and the icon are original to this project.
 The Vale's houses, palisade, gate, well, Cistern facade, terrain and water (W6) are built from primitives and shaders original to this project.
@@ -129,6 +141,15 @@ There is no new third-party art.
 |---|---|---|---|
 | Music: the Emberwick village motif (the "Lantern Light" tune on plucks and a soft flute, in step with the explore loop) | `audio/music/village.ogg` | Composed and synthesised by `tools/make_music.py` (`python3 tools/make_music.py village`) | Original to this project |
 
+<!-- --- X2 REEDMERE --- -->
+### X2 Reedmere audio (17.x)
+
+| What | Where | Source | License |
+|---|---|---|---|
+| Music: "Still Water", Reedmere's loop (the explore loop's chords and length, so the battle layer stays in step: a misty pad, harp drops, a bowed drone, a low flute tune) | `audio/music/reedmere.ogg` | Composed and synthesised by `tools/make_reedmere_audio.py` with the `tools/make_music.py` helpers | Original to this project |
+| Marsh ambience (lapping water, insects, frogs, a far heron) and the gloam nest's sting | `audio/music/amb_marsh.ogg`, `nest_sting.ogg` | Synthesised by `tools/make_reedmere_audio.py` (oscillators, filtered noise; no samples) | Original to this project |
+<!-- --- end X2 REEDMERE --- -->
+
 <!-- --- W7b INTEGRATE --- -->
 ### W7b ending audio (11.x)
 
@@ -149,3 +170,66 @@ materials. There is no new third-party art.
 | The draft whistle (narrow band-passed noise and a faint wavering sine; plays when the lantern's flame starts to lean) | `audio/synth/draft_whistle.ogg` | Synthesised with ffmpeg by `tools/make_draft_audio.sh` | Original to this project |
 | Music: "The Gloam Cistern" (D minor, 66 BPM: low pad, slow bass, harp drips), its warm lantern layer (flute melody, upper pad, harp) and its battle layer (toms, muted ostinato, bowed fifths), all 16 bars in step | `audio/music/cistern.ogg`, `cistern_light.ogg`, `cistern_battle.ogg` | Composed and synthesised by `tools/make_music.py` (`python3 tools/make_music.py cistern`) | Original to this project |
 <!-- --- end FINAL-B --- -->
+
+<!-- --- X1 ARSENAL --- -->
+### X1 ARSENAL audio and props (16.x)
+
+| What | Where | Source | License |
+|---|---|---|---|
+| Thorn Sling draw creak and twang, seed tink, sling-target bell ring and stone-eye opening | `audio/synth/sling_draw.ogg`, `sling_twang.ogg`, `seed_tink.ogg`, `bell_ring.ogg`, `eye_open.ogg` | Synthesised with ffmpeg from noise and oscillators by `tools/make_arsenal_audio.sh` | Original to this project |
+
+The Thorn Sling, thornseed pouch, sling-target bell and eye switch are built in
+code from primitives. Liftable rocks reuse the Kenney Nature Kit
+`rock_smallA` model already credited above. There is no new third-party art.
+<!-- --- end X1 ARSENAL --- -->
+
+<!-- --- X3 LIVING --- -->
+### X3 living Vale audio (18.x)
+
+| What | Where | Source | License |
+|---|---|---|---|
+| Day ambience (birdsong: whistled sweeps, trills and a far two-note call over a faint breeze) and night ambience (three crickets, double-croak frogs, a low hush), 20 s seamless loops | `audio/music/amb_day.ogg`, `amb_night.ogg` | Synthesised in pure Python (oscillators, gated tones, formant-filtered pulse trains, filtered noise; no samples) by `tools/make_living_audio.py`, encoded with ffmpeg | Original to this project |
+
+The critters, the gloam wisps, the gate torches, the stall's closed cloth and
+sign, and the lamp halos are built in code from primitives and original
+shaders (`art/shaders/critter_*.gdshader`, `gloam_wisp.gdshader`). There is
+no new third-party art.
+<!-- --- end X3 LIVING --- -->
+
+<!-- --- X4 PODS HOOK --- -->
+### X4 pods and hook audio and props (19.x)
+
+| What | Where | Source | License |
+|---|---|---|---|
+| Cinder pod lighting pop and hiss, fuse tick, blast; Tether Hook chain rattle, ring clank, bite knock and reel ratchet | `audio/synth/pod_light.ogg`, `fuse_tick.ogg`, `pod_blast.ogg`, `hook_fire.ogg`, `hook_clank.ogg`, `hook_bite.ogg`, `hook_reel.ogg` | Synthesised with ffmpeg from noise and oscillators by `tools/make_pods_hook_audio.sh` | Original to this project |
+
+The cinder pods, pod plants, blast flash, Tether Hook, chain, ring reticle
+and the cleft cave's walls are built in code from primitives. The cave's
+rocks reuse the Kenney Nature Kit rock models already credited above. There
+is no new third-party art.
+<!-- --- end X4 PODS HOOK --- -->
+
+<!-- --- X5 SECRETS --- -->
+### X5 secrets and Lost Embers (20.x)
+
+| What | Where | Source | License |
+|---|---|---|---|
+| Hollin the smith, recoloured and renamed from "character-male-d" in Kenney's **Mini Characters 2.0** (model, rig, animations), with his own palette texture (leather apron, linen shirt, auburn hair, soot-dark trousers) | `art/characters/villagers/hollin.glb`, `hollin_palette.png`, built by `tools/make_hollin.py` (with `tools/make_villager.py`) | https://kenney.nl/assets/mini-characters-1 (the same download as Wren; CC0 per its `License.txt`) | CC0 1.0 |
+| A Lost Ember's hum (a 2 s seamless loop), the belfry's three bells and the wrong-bell clunk, the perfect guard's ting, the healing spring's chime, the forge's hammer clang, the Emberbrand's fire ring, the gloam spitter's spit and the gloom bolt's burst | `audio/synth/ember_hum.ogg`, `bell_high.ogg`, `bell_mid.ogg`, `bell_low.ogg`, `bell_clunk.ogg`, `guard_ting.ogg`, `spring_chime.ogg`, `forge_clang.ogg`, `fire_ring.ogg`, `gloom_spit.ogg`, `gloom_pop.ogg` | Synthesised by `tools/make_secrets_audio.py` (pure Python oscillators, inharmonic bell partials and filtered noise; no samples), encoded with ffmpeg | Original to this project |
+| The forge, the belfry and its bells, the moon stones, the wisp hollow's stump, the gorge eye's slab, the pot ring, the spring outcrop and grotto, the hanging cage and gibbet, the fallen drum, the storehouse, the rock stack, the well grotto's column, the Lost Embers, the Emberbrand, the Mirror Shield, the fire ring and the gloam spitter | `world/secrets/*.gd`, `actors/hero/hero_upgrades.gd`, `fire_ring.gd`, `actors/enemies/spitter/*.gd` | Built in code from primitives; Kenney Nature Kit rocks and moss already credited above | Original to this project / CC0 1.0 |
+
+There is no new third-party art beyond Hollin's recoloured figure.
+<!-- --- end X5 SECRETS --- -->
+
+<!-- --- X6 KILN --- -->
+### X6 the Old Kiln (21.x)
+
+| What | Where | Source | License |
+|---|---|---|---|
+| Music: "The Old Kiln" (the explore loop's chords and length: a dark bowed drone, a low pad, an anvil ring on the downbeats, bellows toms, falling spark plucks) | `audio/music/kiln.ogg` | Composed and synthesised by `tools/make_kiln_audio.py` with the `tools/make_music.py` helpers | Original to this project |
+| Kiln ambience (a banked fire's roar, coals ticking and cracking, the creak of hot brick) | `audio/music/amb_kiln.ogg` | Synthesised by `tools/make_kiln_audio.py` (filtered noise, oscillators; no samples) | Original to this project |
+| The Kiln's rooms, the Kiln Sentinel, ember beds, the brass plate and its gate, the counterweight, the Kiln door's cracked bricks, the Big Pod Satchel and the Big Seed Pouch | `world/dungeons/kiln/`, `actors/enemies/sentinel/`, `interactables/cracked_wall.gd`, `interactables/item_visual.gd`; rooms generated by `tools/make_kiln.py` | Built in code from primitives and the project's own shaders and materials | Original to this project |
+
+There is no new third-party art. The Sentinel's fight reuses existing sound
+cues (the Warden's growl, roar and slam, the wall break, the hook's clank).
+<!-- --- end X6 KILN --- -->
