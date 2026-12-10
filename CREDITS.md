@@ -81,6 +81,7 @@ The beacon burns again.
 | X2 REEDMERE: pines, broadleaf trees, rocks, lilies, stumps, logs and grass round the marsh, and the boulders at the tunnel mouths and the Kiln | `art/kenney/nature/*.glb` (already in the project) | Kenney **Nature Kit** 2.1, as above | CC0 1.0 |
 | X2 REEDMERE: Reedmere's terrain, water, mist, reeds and thorn-reeds, boardwalks, stilt hut, watchtower, ferry piers, Kiln facade and tunnel mouths | `world/overworld/reedmere/*.gd`, `*.gdshader` | Procedural: built in code from primitives and original shaders | Original to this project |
 <!-- --- end X2 REEDMERE --- -->
+| X6 KILN (21.10): the Kiln Sentinel's art pass: the kiln-brick golem's blocks, iron bands, rivets, grate, flues and rubble, its brick, soot, crack and furnace shading, and its flue smoke, embers and slam shockwave | `actors/enemies/sentinel/sentinel_mesher.gd`, `sentinel_art.gd`, `sentinel_body.gdshader` | Procedural: built in code (SurfaceTool) and an original shader; no textures or downloaded models | Original to this project |
 
 Shaders (`art/shaders/`), materials, level geometry and the icon are original to this project.
 The Vale's houses, palisade, gate, well, Cistern facade, terrain and water (W6) are built from primitives and shaders original to this project.
